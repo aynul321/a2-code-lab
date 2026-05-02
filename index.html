@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A² Code Lab — Tech • Education • Career</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Sora:wght@300;400;600;700&family=Noto+Sans+Gujarati:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060b14;
+    --bg2: #0a1020;
+    --bg3: #0e1628;
+    --card: #101828;
+    --card2: #141e30;
+    --blue: #00c8ff;
+    --blue2: #0077ff;
+    --gold: #ffb800;
+    --gold2: #ff8c00;
+    --green: #00e5a0;
+    --pink: #ff4d8b;
+    --text: #e8f4ff;
+    --muted: #7a9ab8;
+    --border: rgba(0,200,255,0.15);
+    --glow: 0 0 40px rgba(0,200,255,0.2);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ── GRID BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,200,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,200,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(6,11,20,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--blue);
+    letter-spacing: 2px;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--blue); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--blue2), var(--blue));
+    color: #fff !important;
+    padding: 0.5rem 1.4rem;
+    border-radius: 6px;
+    font-weight: 700 !important;
+    color: var(--bg) !important;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 8%;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 1rem;
+    padding: 0.35rem 1rem;
+    border: 1px solid rgba(0,200,255,0.3);
+    border-radius: 100px;
+    background: rgba(0,200,255,0.05);
+  }
+
+  h2.section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: #fff;
+  }
+
+  h2.section-title span { color: var(--blue); }
+  h2.section-title .gold { color: var(--gold); }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 120px;
+    padding-bottom: 60px;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    max-width: 700px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(30px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255,184,0,0.1);
+    border: 1px solid rgba(255,184,0,0.3);
+    border-radius: 100px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 1.5s infinite; }
+
+  @keyframes pulse {
+    0%,100% { opacity:1; }
+    50% { opacity:0.3; }
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-title .a2 {
+    background: linear-gradient(135deg, var(--blue), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title .code { color: var(--gold); }
+  .hero-title .lab  { color: #fff; }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--muted);
+    margin: 1.5rem 0 2rem;
+    max-width: 580px;
+    animation: fadeUp 0.8s 0.3s ease both;
+    border-left: 3px solid var(--blue);
+    padding-left: 1rem;
+  }
+
+  .hero-tagline strong { color: var(--blue); }
+
+  .hero-pills {
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .pill {
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .pill-blue { background: rgba(0,200,255,0.1); border: 1px solid rgba(0,200,255,0.3); color: var(--blue); }
+  .pill-gold { background: rgba(255,184,0,0.1); border: 1px solid rgba(255,184,0,0.3); color: var(--gold); }
+  .pill-green{ background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.3); color: var(--green); }
+  .pill-pink { background: rgba(255,77,139,0.1); border: 1px solid rgba(255,77,139,0.3); color: var(--pink); }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue2), var(--blue));
+    color: #fff;
+    padding: 0.9rem 2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0,119,255,0.3);
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,119,255,0.5); }
+
+  .btn-outline {
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 0.9rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* Floating tech shapes */
+  .hero-orb {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 420px;
+    height: 420px;
+    pointer-events: none;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem 4%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: -50px 8% 0;
+    position: relative;
+    z-index: 2;
+    box-shadow: var(--glow);
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 1rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--blue);
+    display: block;
+  }
+
+  .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── INTRO ── */
+  #intro {
+    padding-top: 130px;
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .intro-text h2 { margin-bottom: 1.5rem; }
+
+  .intro-text p {
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .intro-text p strong { color: var(--text); }
+
+  .mission-vision-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .mv-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .mv-card:hover { transform: translateY(-4px); }
+
+  .mv-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .mv-card.mission::before { background: linear-gradient(90deg, var(--blue), var(--green)); }
+  .mv-card.vision::before  { background: linear-gradient(90deg, var(--gold), var(--pink)); }
+
+  .mv-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .mv-card h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .mv-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--bg2); }
+
+  .services-tabs {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #000;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.8rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover {
+    border-color: rgba(0,200,255,0.4);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3), var(--glow);
+  }
+
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.6rem;
+  }
+
+  .service-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+
+  .service-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .tag-tech   { background: rgba(0,200,255,0.1); color: var(--blue); }
+  .tag-edu    { background: rgba(0,229,160,0.1); color: var(--green); }
+  .tag-career { background: rgba(255,184,0,0.1); color: var(--gold); }
+  .tag-biz    { background: rgba(255,77,139,0.1); color: var(--pink); }
+
+  /* ── WHY US ── */
+  #why {
+    background: var(--bg);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .why-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem 1.8rem;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .why-card:hover {
+    border-color: rgba(255,184,0,0.4);
+    box-shadow: 0 0 30px rgba(255,184,0,0.08);
+    transform: translateY(-4px);
+  }
+
+  .why-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: rgba(0,200,255,0.07);
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    line-height: 1;
+  }
+
+  .why-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .why-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.7rem;
+  }
+
+  .why-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+
+  /* ── AUDIENCE ── */
+  #audience { background: var(--bg2); }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .audience-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.25s;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .audience-card:hover {
+    border-color: var(--green);
+    transform: translateY(-3px);
+  }
+
+  .aud-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: 0.1rem;
+  }
+
+  .audience-card h4 { font-size: 0.9rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem; }
+  .audience-card p  { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── SERVICE AREA ── */
+  #area { background: var(--bg); }
+
+  .area-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .area-map {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .area-map::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(0,200,255,0.05) 0%, transparent 70%);
+  }
+
+  .area-circle {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 2px dashed rgba(0,200,255,0.3);
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: rotateSlow 20s linear infinite;
+  }
+
+  @keyframes rotateSlow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .area-circle-inner {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0,200,255,0.15), rgba(0,119,255,0.1));
+    border: 1px solid rgba(0,200,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    animation: rotateSlow 20s linear infinite reverse;
+  }
+
+  .area-circle-inner .emoji { font-size: 2.5rem; }
+  .area-circle-inner span  { font-family: 'Orbitron', monospace; font-size: 0.65rem; color: var(--blue); font-weight: 700; letter-spacing: 1px; margin-top: 0.3rem; }
+
+  .area-radius {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--blue);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .area-radius-label { color: var(--muted); font-size: 0.85rem; }
+
+  .cities-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .city-chip {
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    background: rgba(0,200,255,0.06);
+    border: 1px solid rgba(0,200,255,0.2);
+    font-size: 0.8rem;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+
+  .city-chip:hover { background: rgba(0,200,255,0.15); border-color: var(--blue); color: var(--blue); }
+  .city-chip.primary { background: rgba(255,184,0,0.1); border-color: rgba(255,184,0,0.4); color: var(--gold); font-weight: 700; }
+
+  /* ── TAGLINES ── */
+  #taglines { background: var(--bg2); }
+
+  .taglines-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .tagline-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .tagline-card:hover {
+    border-color: rgba(0,200,255,0.4);
+    box-shadow: 0 0 20px rgba(0,200,255,0.05);
+    transform: translateX(4px);
+  }
+
+  .tagline-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: rgba(0,200,255,0.3);
+    flex-shrink: 0;
+    width: 40px;
+  }
+
+  .tagline-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .tagline-text em { color: var(--blue); font-style: normal; }
+
+  /* ── MARKETING / ADS ── */
+  #marketing { background: var(--bg); }
+
+  .marketing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .ad-card {
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ad-card.whatsapp {
+    background: linear-gradient(135deg, #0a2e1a, #0d3d22);
+    border: 1px solid rgba(37,211,102,0.3);
+  }
+
+  .ad-card.instagram {
+    background: linear-gradient(135deg, #1a0a2e, #2e1a3d);
+    border: 1px solid rgba(193,53,132,0.4);
+  }
+
+  .ad-card.pitch {
+    background: linear-gradient(135deg, #0a1a2e, #0d223d);
+    border: 1px solid rgba(0,200,255,0.3);
+  }
+
+  .ad-platform {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ad-card.whatsapp  .ad-platform { color: #25d366; }
+  .ad-card.instagram .ad-platform { color: #c13584; }
+  .ad-card.pitch     .ad-platform { color: var(--blue); }
+
+  .ad-content { font-size: 0.88rem; line-height: 1.8; color: var(--text); }
+  .ad-content .highlight { color: var(--gold); font-weight: 700; }
+  .ad-content .cta       { color: var(--green); font-weight: 700; }
+  .ad-content .emoji-lg  { font-size: 1.1rem; }
+
+  /* ── COURSE PAGE ── */
+  #course { background: var(--bg2); }
+
+  .course-hero {
+    background: linear-gradient(135deg, var(--card), var(--card2));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .course-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,200,255,0.05) 0%, transparent 70%);
+  }
+
+  .course-hero h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 0.8rem;
+  }
+
+  .course-hero p { color: var(--muted); font-size: 1rem; max-width: 550px; margin-bottom: 1.5rem; }
+
+  .course-pricing {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .price-main {
+    font-family: 'Orbitron', monospace;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .price-old {
+    font-size: 1.3rem;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .price-save {
+    background: rgba(0,229,160,0.1);
+    border: 1px solid rgba(0,229,160,0.3);
+    color: var(--green);
+    padding: 0.2rem 0.7rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .course-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .course-feat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.3rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    transition: all 0.25s;
+  }
+
+  .course-feat:hover { border-color: var(--green); }
+
+  .feat-icon { font-size: 1.5rem; flex-shrink: 0; }
+
+  .course-feat h4 { font-size: 0.9rem; font-weight: 700; color: #fff; margin-bottom: 0.2rem; }
+  .course-feat p  { font-size: 0.8rem; color: var(--muted); }
+
+  /* ── INSTAGRAM BIO ── */
+  #social { background: var(--bg); }
+
+  .social-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2.5rem;
+  }
+
+  .ig-bio-card {
+    background: linear-gradient(135deg, #0a0a1a, #1a0a2e);
+    border: 1px solid rgba(193,53,132,0.3);
+    border-radius: 20px;
+    padding: 2rem;
+  }
+
+  .ig-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .ig-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: white;
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+  }
+
+  .ig-username { font-weight: 700; font-size: 1rem; color: #fff; }
+  .ig-handle   { color: var(--muted); font-size: 0.85rem; }
+
+  .ig-bio-text {
+    font-size: 0.88rem;
+    line-height: 1.9;
+    color: var(--text);
+    white-space: pre-line;
+  }
+
+  .ig-stats {
+    display: flex;
+    gap: 2rem;
+    margin: 1.5rem 0;
+    text-align: center;
+  }
+
+  .ig-stat span { display: block; }
+  .ig-stat .count { font-weight: 700; color: #fff; }
+  .ig-stat .label { font-size: 0.75rem; color: var(--muted); }
+
+  .content-calendar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+
+  .content-calendar h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+    color: var(--blue);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+  }
+
+  .content-day {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .content-day:last-child { border-bottom: none; }
+
+  .day-badge {
+    min-width: 80px;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .day-info h4 { font-size: 0.88rem; font-weight: 700; color: #fff; margin-bottom: 0.2rem; }
+  .day-info p  { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    padding: 3rem 8% 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand p { color: var(--muted); font-size: 0.9rem; margin-top: 1rem; line-height: 1.7; }
+
+  .footer-col h4 {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.5rem; }
+  .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--text); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  .footer-bottom strong { color: var(--blue); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav .nav-links { display: none; }
+    .intro-grid, .area-wrapper, .social-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .marketing-grid { grid-template-columns: 1fr; }
+    .taglines-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stats-bar .stat-item:nth-child(2) { border-right: none; }
+    .hero-orb { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 70px 5%; }
+    .why-grid  { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: 1fr 1fr; margin: -40px 4% 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav>
+  <a href="#" class="nav-logo">A<span>²</span> CODE LAB</a>
+  <ul class="nav-links">
+    <li><a href="#intro">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#audience">Audience</a></li>
+    <li><a href="#marketing">Marketing</a></li>
+    <li><a href="#course" class="nav-cta">Courses</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🌟 Himmatnagar, Gujarat — Est. 2024</div>
+    <h1 class="hero-title">
+      <span class="a2">A²</span><br>
+      <span class="code">CODE</span><br>
+      <span class="lab">LAB</span>
+    </h1>
+    <p class="hero-tagline">
+      <strong>Tech · Education · Career</strong><br>
+      Himmatnagar thi sharu thayeli ek navi kranti — Building future-ready students & digital businesses across Gujarat.
+    </p>
+    <div class="hero-pills">
+      <span class="pill pill-blue">💻 Tech Services</span>
+      <span class="pill pill-green">🎓 Coding Education</span>
+      <span class="pill pill-gold">🧭 Career Guidance</span>
+      <span class="pill pill-pink">🚀 Startup Support</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Explore Services →</a>
+      <a href="#course" class="btn-outline">View Courses</a>
+    </div>
+  </div>
+
+  <!-- SVG Circuit Art -->
+  <svg class="hero-orb" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="210" cy="210" r="200" stroke="rgba(0,200,255,0.08)" stroke-width="1"/>
+    <circle cx="210" cy="210" r="160" stroke="rgba(0,200,255,0.06)" stroke-width="1" stroke-dasharray="8 8"/>
+    <circle cx="210" cy="210" r="120" stroke="rgba(0,200,255,0.1)" stroke-width="1"/>
+    <circle cx="210" cy="210" r="80"  stroke="rgba(255,184,0,0.15)" stroke-width="1"/>
+    <!-- nodes -->
+    <circle cx="210" cy="10"  r="4" fill="#00c8ff" opacity="0.6"/>
+    <circle cx="400" cy="150" r="4" fill="#00c8ff" opacity="0.6"/>
+    <circle cx="370" cy="340" r="4" fill="#ffb800" opacity="0.6"/>
+    <circle cx="80"  cy="350" r="4" fill="#00e5a0" opacity="0.6"/>
+    <circle cx="30"  cy="180" r="4" fill="#00c8ff" opacity="0.6"/>
+    <!-- lines -->
+    <line x1="210" y1="10"  x2="400" y2="150" stroke="rgba(0,200,255,0.15)" stroke-width="1"/>
+    <line x1="400" y1="150" x2="370" y2="340" stroke="rgba(0,200,255,0.1)" stroke-width="1"/>
+    <line x1="370" y1="340" x2="80"  y2="350" stroke="rgba(255,184,0,0.15)" stroke-width="1"/>
+    <line x1="80"  y1="350" x2="30"  y2="180" stroke="rgba(0,229,160,0.15)" stroke-width="1"/>
+    <line x1="30"  y1="180" x2="210" y2="10"  stroke="rgba(0,200,255,0.12)" stroke-width="1"/>
+    <!-- inner polygon -->
+    <polygon points="210,90 330,170 290,310 130,310 90,170" fill="none" stroke="rgba(0,200,255,0.08)" stroke-width="1"/>
+    <!-- center logo text -->
+    <text x="210" y="205" text-anchor="middle" font-family="Orbitron,monospace" font-size="28" font-weight="900" fill="rgba(0,200,255,0.6)">A²</text>
+    <text x="210" y="235" text-anchor="middle" font-family="Orbitron,monospace" font-size="12" fill="rgba(255,184,0,0.5)" letter-spacing="3">CODE LAB</text>
+    <!-- orbiting dot -->
+    <circle r="5" fill="#00c8ff" opacity="0.8">
+      <animateMotion dur="6s" repeatCount="indefinite">
+        <mpath href="#orbit-path"/>
+      </animateMotion>
+    </circle>
+    <path id="orbit-path" d="M 10 210 A 200 200 0 1 1 209 10" fill="none"/>
+  </svg>
+</section>
+
+<!-- ══════════════ STATS BAR ══════════════ -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">600+</span>
+    <span class="stat-label">km Coverage</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">15+</span>
+    <span class="stat-label">Cities Served</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">30+</span>
+    <span class="stat-label">Services Offered</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">∞</span>
+    <span class="stat-label">Growth Potential</span>
+  </div>
+</div>
+
+<!-- ══════════════ INTRO + MISSION/VISION ══════════════ -->
+<section id="intro">
+  <div class="intro-grid">
+    <div class="intro-text reveal">
+      <div class="section-tag">⚡ Company Profile</div>
+      <h2 class="section-title">Gujarat's <span>Modern</span> Tech & Education <span class="gold">Powerhouse</span></h2>
+      <p>
+        <strong>A² Code Lab</strong> is a next-generation tech, education, and career guidance company headquartered in Himmatnagar, Gujarat. We are on a mission to bridge the digital divide between urban and rural India — one business, one student, one dream at a time.
+      </p>
+      <p>
+        We work with <strong>local businesses</strong> to go digital — building websites, apps, software, and AI-powered systems. At the same time, we empower <strong>students and youth</strong> with real coding skills, AI training, and practical freelancing knowledge that translates into income.
+      </p>
+      <p>
+        Whether you're a kirana store owner who wants to go online, a confused B.Tech student looking for direction, a parent searching for career guidance, or a housewife wanting to earn from home — <strong>A² Code Lab is your partner.</strong>
+      </p>
+      <p>
+        We communicate in <strong>Gujarati + Hinglish</strong> because we believe technology should be accessible to everyone, not just those who speak English. We are <em>local at heart</em> but <em>digital by design.</em>
+      </p>
+    </div>
+
+    <div class="mission-vision-grid reveal">
+      <div class="mv-card mission">
+        <span class="mv-icon">🎯</span>
+        <h3>Our Mission</h3>
+        <p>To make technology and quality education accessible to every student, business, and individual in small cities and villages of Gujarat — enabling them to grow, earn, and compete in the digital world with confidence.</p>
+      </div>
+      <div class="mv-card vision">
+        <span class="mv-icon">🔭</span>
+        <h3>Our Vision</h3>
+        <p>To become Gujarat's most trusted and beloved local tech-education brand — where every business is digital, every student is skilled, and every dream has a roadmap. We envision a future where "Made in Himmatnagar" means world-class quality.</p>
+      </div>
+      <div class="mv-card" style="border-top-color:transparent;">
+        <div style="border-top:3px solid var(--green); position:absolute; top:0; left:0; right:0; border-radius:14px 14px 0 0;"></div>
+        <span class="mv-icon">💎</span>
+        <h3 style="color: var(--green);">Core Values</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+          <span class="pill pill-blue" style="font-size:0.75rem;">Practical Learning</span>
+          <span class="pill pill-green" style="font-size:0.75rem;">Earn While Learn</span>
+          <span class="pill pill-gold" style="font-size:0.75rem;">Local First</span>
+          <span class="pill pill-pink" style="font-size:0.75rem;">AI-Powered</span>
+          <span class="pill pill-blue" style="font-size:0.75rem;">Affordable</span>
+          <span class="pill pill-gold" style="font-size:0.75rem;">Real Projects</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SERVICES ══════════════ -->
+<section id="services">
+  <div class="section-tag">🛠️ What We Do</div>
+  <h2 class="section-title">Our <span>Services</span></h2>
+  <p class="section-sub">From building digital products for businesses to training the next generation of coders — we cover it all under one roof.</p>
+
+  <div class="services-tabs">
+    <button class="tab-btn active" onclick="showTab('tech')">💻 Tech Services</button>
+    <button class="tab-btn" onclick="showTab('edu')">🎓 Education</button>
+    <button class="tab-btn" onclick="showTab('career')">🧭 Career Guidance</button>
+    <button class="tab-btn" onclick="showTab('biz')">🚀 Startup Support</button>
+  </div>
+
+  <!-- TAB: TECH -->
+  <div class="tab-panel active" id="tab-tech">
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">🌐</span>
+        <h3>Website Development</h3>
+        <p>Professional business websites, portfolio sites, and full e-commerce stores — built fast, mobile-first, and SEO-ready. Tailored for local businesses in Gujarat.</p>
+        <span class="service-tag tag-tech">Tech</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">⚙️</span>
+        <h3>Custom Software Development</h3>
+        <p>Hospital management systems, school ERP, shop billing software — fully customized solutions built for your specific workflow. No generic, copy-paste software.</p>
+        <span class="service-tag tag-tech">Tech</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">📱</span>
+        <h3>Mobile App Development</h3>
+        <p>Android & iOS apps for your business — delivery apps, booking systems, customer loyalty apps. Your brand in your customer's pocket, 24/7.</p>
+        <span class="service-tag tag-tech">Tech</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🤖</span>
+        <h3>AI-Based Solutions</h3>
+        <p>Smart chatbots for customer support, automation tools, AI-powered data dashboards, and intelligent business analytics — future-proofing your business today.</p>
+        <span class="service-tag tag-tech">Tech</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">📊</span>
+        <h3>Data Analysis & Visualization</h3>
+        <p>Transform your raw data into actionable insights with interactive dashboards, visual reports, and business intelligence tools your team can actually understand.</p>
+        <span class="service-tag tag-tech">Tech</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">📈</span>
+        <h3>SEO & Digital Marketing</h3>
+        <p>Get found on Google. Run targeted Instagram & Google Ads. Grow your brand online with data-driven marketing strategies designed for the local Gujarat market.</p>
+        <span class="service-tag tag-tech">Tech</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🔄</span>
+        <h3>Business Digitalization</h3>
+        <p>Still running your business on paper? We transform traditional offline businesses into fully digital operations — from inventory to customer management.</p>
+        <span class="service-tag tag-tech">Tech</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🛡️</span>
+        <h3>Maintenance & Monthly Support</h3>
+        <p>Never worry about your website going down or getting outdated. Our monthly support plans keep your digital presence healthy, updated, and secure.</p>
+        <span class="service-tag tag-tech">Tech</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: EDUCATION -->
+  <div class="tab-panel" id="tab-edu">
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">👨‍💻</span>
+        <h3>Coding Classes (Beginner → Advanced)</h3>
+        <p>Python, JavaScript, Web Development — taught from absolute zero to job-ready level. Gujarati-friendly teaching style with real project work from Day 1.</p>
+        <span class="service-tag tag-edu">Education</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🧠</span>
+        <h3>AI Tools Training</h3>
+        <p>Master ChatGPT, Midjourney, Automation tools, and other AI platforms. Learn how to use AI to 10x your productivity and income in any career.</p>
+        <span class="service-tag tag-edu">Education</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">📉</span>
+        <h3>Data Science & Visualization</h3>
+        <p>Python, Pandas, Matplotlib, Power BI — master the skills companies pay lakhs for. From data cleaning to beautiful dashboards, we cover the full pipeline.</p>
+        <span class="service-tag tag-edu">Education</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">💰</span>
+        <h3>Freelancing Training</h3>
+        <p>Learn how to earn on Fiverr and Upwork — profile setup, proposal writing, client handling, and delivering projects. Real students are already earning ₹20K–₹80K/month.</p>
+        <span class="service-tag tag-edu">Education</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">📄</span>
+        <h3>Resume & Portfolio Building</h3>
+        <p>Your first impression matters. We help you build ATS-optimized resumes, stunning GitHub portfolios, and LinkedIn profiles that attract recruiters and clients.</p>
+        <span class="service-tag tag-edu">Education</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🎖️</span>
+        <h3>Internship + Live Projects</h3>
+        <p>Work on real client projects within A² Code Lab. Get hands-on experience, build your portfolio, earn a certificate, and get a reference letter for placements.</p>
+        <span class="service-tag tag-edu">Education</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: CAREER -->
+  <div class="tab-panel" id="tab-career">
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">🩺</span>
+        <h3>NEET & JEE Career Guidance</h3>
+        <p>Confused after 12th? We provide honest, practical guidance on NEET / JEE career paths — which college to choose, which branch, what the job market really looks like.</p>
+        <span class="service-tag tag-career">Career</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🏛️</span>
+        <h3>Engineering & Medical College Selection</h3>
+        <p>We help students and parents navigate college admissions — from counselling rounds to cutoffs to comparing colleges objectively. No confusion, no misguidance.</p>
+        <span class="service-tag tag-career">Career</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🗺️</span>
+        <h3>Career Planning & Roadmaps</h3>
+        <p>Get a personalized career roadmap — which skills to learn, which certifications matter, what your 1-year, 3-year, and 5-year plan should look like.</p>
+        <span class="service-tag tag-career">Career</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🤝</span>
+        <h3>1-to-1 Student Counseling</h3>
+        <p>Private sessions where we listen, understand your situation, and give you a concrete action plan — not generic advice, but a plan specific to YOU.</p>
+        <span class="service-tag tag-career">Career</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">👨‍👩‍👧</span>
+        <h3>Parent Counseling Sessions</h3>
+        <p>We speak directly with parents — in Gujarati if needed — to help them understand the real career landscape, set realistic expectations, and support their children better.</p>
+        <span class="service-tag tag-career">Career</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🏅</span>
+        <h3>Scholarship & Admission Guidance</h3>
+        <p>Know about scholarships, reservation benefits, fee waivers, and government schemes that most students miss because nobody told them. We fill that gap.</p>
+        <span class="service-tag tag-career">Career</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: STARTUP -->
+  <div class="tab-panel" id="tab-biz">
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">💡</span>
+        <h3>Startup Idea Validation</h3>
+        <p>Have a business idea but not sure if it will work? We analyze the market, competition, and feasibility — and give you an honest, data-backed verdict before you invest.</p>
+        <span class="service-tag tag-biz">Startup</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🚀</span>
+        <h3>Business Launch Guidance</h3>
+        <p>Step-by-step support for launching your business — legal structure, branding, online setup, marketing strategy, and your first 90-day action plan.</p>
+        <span class="service-tag tag-biz">Startup</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🛒</span>
+        <h3>Online Business Setup</h3>
+        <p>From zero to your first online sale — we set up your e-commerce store, payment gateways, WhatsApp business, and social media presence end-to-end.</p>
+        <span class="service-tag tag-biz">Startup</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">💸</span>
+        <h3>Digital Income Strategy</h3>
+        <p>Build multiple income streams online — freelancing, digital products, content creation, affiliate marketing, and online teaching. We map out your personal strategy.</p>
+        <span class="service-tag tag-biz">Startup</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WHY CHOOSE US ══════════════ -->
+<section id="why">
+  <div class="section-tag">✅ Why A² Code Lab</div>
+  <h2 class="section-title">Why <span>Choose</span> Us?</h2>
+  <p class="section-sub">We are not just another coaching class or IT company. We are your local, trusted tech partner — built for the people of Gujarat.</p>
+
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <span class="why-num">01</span>
+      <span class="why-icon">🏘️</span>
+      <h3>Local + Digital Approach</h3>
+      <p>We understand the local culture, language, and business environment of small-city Gujarat. We solve real problems for real people — not just big-city clients.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-num">02</span>
+      <span class="why-icon">🗣️</span>
+      <h3>Gujarati + Hinglish Communication</h3>
+      <p>English nahi aave toh koi baat nahi! We explain technology, career options, and business ideas in your language — simple, clear, and jargon-free.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-num">03</span>
+      <span class="why-icon">🔨</span>
+      <h3>100% Practical Learning</h3>
+      <p>No boring theory-only classes. From Day 1, students work on real projects, build real portfolios, and learn things that directly translate into jobs or freelance income.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-num">04</span>
+      <span class="why-icon">💵</span>
+      <h3>"Earn While Learn" Model</h3>
+      <p>We connect talented students with real client work through our internship program. Students can start earning before they even finish the course.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-num">05</span>
+      <span class="why-icon">🤖</span>
+      <h3>AI-Powered Education & Solutions</h3>
+      <p>We integrate AI tools into both our training and business services — so our students and clients are always ahead of the curve, not playing catch-up.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-num">06</span>
+      <span class="why-icon">💎</span>
+      <h3>Affordable for the Local Market</h3>
+      <p>Premium quality at prices designed for Gujarat's small-city economy. We believe financial constraints should never be the reason a student or business misses out on growth.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-num">07</span>
+      <span class="why-icon">🎯</span>
+      <h3>One-Stop Solution</h3>
+      <p>Tech services + Education + Career guidance + Startup support — all under one roof. You don't need to go anywhere else. A² Code Lab is your complete digital partner.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-num">08</span>
+      <span class="why-icon">🌱</span>
+      <h3>Community-First Philosophy</h3>
+      <p>We grow when our community grows. We celebrate every student's first freelance project, every business's first online sale, every parent's "maro dikro/dikri set thay gayo" moment.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-num">09</span>
+      <span class="why-icon">📜</span>
+      <h3>Certified & Credible</h3>
+      <p>Industry-recognized certifications, professional experience, and a track record of real results — not just promises. Our credentials are backed by the work we deliver.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TARGET AUDIENCE ══════════════ -->
+<section id="audience">
+  <div class="section-tag">👥 Who We Serve</div>
+  <h2 class="section-title">Our <span>Target</span> Audience</h2>
+  <p class="section-sub">A² Code Lab is designed for a wide spectrum of people — from local businesses to confused students, from housewives to startup founders.</p>
+
+  <div class="audience-grid">
+    <div class="audience-card reveal">
+      <span class="aud-icon">🏪</span>
+      <div>
+        <h4>Local Businesses</h4>
+        <p>Shops, hospitals, schools, and startups wanting a digital presence and modern systems.</p>
+      </div>
+    </div>
+    <div class="audience-card reveal">
+      <span class="aud-icon">🎓</span>
+      <div>
+        <h4>Students (School & College)</h4>
+        <p>Learning coding, data science, or seeking career direction after 10th, 12th, or graduation.</p>
+      </div>
+    </div>
+    <div class="audience-card reveal">
+      <span class="aud-icon">👨‍👩‍👧‍👦</span>
+      <div>
+        <h4>Parents</h4>
+        <p>Seeking honest career guidance for their children — no sugar-coating, just real roadmaps.</p>
+      </div>
+    </div>
+    <div class="audience-card reveal">
+      <span class="aud-icon">🥕</span>
+      <div>
+        <h4>Kirana & Traditional Shops</h4>
+        <p>Ready to take their offline store online — WhatsApp business, website, digital payments.</p>
+      </div>
+    </div>
+    <div class="audience-card reveal">
+      <span class="aud-icon">🏥</span>
+      <div>
+        <h4>Healthcare Sector</h4>
+        <p>Clinics, hospitals, and diagnostic labs needing management software, websites, and apps.</p>
+      </div>
+    </div>
+    <div class="audience-card reveal">
+      <span class="aud-icon">🏫</span>
+      <div>
+        <h4>Schools & Coaching Institutes</h4>
+        <p>Digitizing admissions, fees, attendance, and online class setups for educational institutions.</p>
+      </div>
+    </div>
+    <div class="audience-card reveal">
+      <span class="aud-icon">⚖️</span>
+      <div>
+        <h4>Professionals (CA, Lawyers, etc.)</h4>
+        <p>Building professional online presence, client management systems, and digital marketing.</p>
+      </div>
+    </div>
+    <div class="audience-card reveal">
+      <span class="aud-icon">🏗️</span>
+      <div>
+        <h4>Builders & Real Estate</h4>
+        <p>Property listing websites, virtual tours, lead generation, and CRM systems for builders.</p>
+      </div>
+    </div>
+    <div class="audience-card reveal">
+      <span class="aud-icon">🎨</span>
+      <div>
+        <h4>Freelancers & Creators</h4>
+        <p>YouTubers, designers, and editors wanting to monetize skills and build a digital brand.</p>
+      </div>
+    </div>
+    <div class="audience-card reveal">
+      <span class="aud-icon">🤔</span>
+      <div>
+        <h4>Confused / Dropout Students</h4>
+        <p>Students who didn't get into NEET/JEE or dropped out — we give them a new, clear path.</p>
+      </div>
+    </div>
+    <div class="audience-card reveal">
+      <span class="aud-icon">🏠</span>
+      <div>
+        <h4>Women & Housewives</h4>
+        <p>Work-from-home opportunities through freelancing, digital services, and online earning.</p>
+      </div>
+    </div>
+    <div class="audience-card reveal">
+      <span class="aud-icon">👷</span>
+      <div>
+        <h4>Job Seekers & Unemployed Youth</h4>
+        <p>Building in-demand tech skills to secure placements or launch their own freelance career.</p>
+      </div>
+    </div>
+    <div class="audience-card reveal">
+      <span class="aud-icon">💡</span>
+      <div>
+        <h4>New Startup Founders</h4>
+        <p>First-time entrepreneurs needing tech, marketing, and business strategy support from Day 1.</p>
+      </div>
+    </div>
+    <div class="audience-card reveal">
+      <span class="aud-icon">🌾</span>
+      <div>
+        <h4>Rural & Village Audience</h4>
+        <p>Digital beginners in small towns and villages — we meet them where they are, in their language.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SERVICE AREA ══════════════ -->
+<section id="area">
+  <div class="section-tag">📍 Service Area</div>
+  <h2 class="section-title"><span>600 km</span> of Digital Impact</h2>
+  <p class="section-sub">From Himmatnagar to every corner of North Gujarat — we're your neighbourhood tech partner, no matter the distance.</p>
+
+  <div class="area-wrapper">
+    <div class="area-map reveal">
+      <div class="area-circle">
+        <div class="area-circle-inner">
+          <span class="emoji">📍</span>
+          <span>HMT BASE</span>
+        </div>
+      </div>
+      <span class="area-radius">~600 km</span>
+      <span class="area-radius-label">Service Radius across Gujarat</span>
+    </div>
+
+    <div class="reveal">
+      <h3 style="font-family:'Orbitron',monospace; font-size:1.1rem; color:#fff; margin-bottom:1rem; font-weight:700;">Cities & Towns We Serve</h3>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1.5rem;">Our tech services, education programs, and career guidance reach students and businesses across all these regions. Online delivery means no city is too far.</p>
+
+      <div class="cities-grid">
+        <span class="city-chip primary">🏠 Himmatnagar</span>
+        <span class="city-chip">Gandhinagar</span>
+        <span class="city-chip">Ahmedabad</span>
+        <span class="city-chip">Mehsana</span>
+        <span class="city-chip">Patan</span>
+        <span class="city-chip">Modasa</span>
+        <span class="city-chip">Chiloda</span>
+        <span class="city-chip">Palanpur</span>
+        <span class="city-chip">Deesa</span>
+        <span class="city-chip">Radhanpur</span>
+        <span class="city-chip">Harij</span>
+        <span class="city-chip">Ambaji</span>
+        <span class="city-chip">Vadali</span>
+        <span class="city-chip">Visnagar</span>
+        <span class="city-chip">Sidhpur</span>
+        <span class="city-chip">Kalol</span>
+        <span class="city-chip">+ Nearby Towns</span>
+        <span class="city-chip">+ Villages</span>
+      </div>
+
+      <div style="margin-top:2rem; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem;">
+        <h4 style="color:var(--blue); font-weight:700; margin-bottom:0.8rem; font-size:0.9rem;">📦 Online Services Available Pan-India</h4>
+        <p style="color:var(--muted); font-size:0.85rem; line-height:1.7;">Our education programs, freelancing courses, and software development services are available 100% online — accessible to students and businesses anywhere in India.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TAGLINES ══════════════ -->
+<section id="taglines">
+  <div class="section-tag">✍️ Brand Voice</div>
+  <h2 class="section-title">10 Power <span>Taglines</span></h2>
+  <p class="section-sub">Marketing lines that speak directly to Gujarat's heart — motivating, practical, and memorable.</p>
+
+  <div class="taglines-grid">
+    <div class="tagline-card reveal">
+      <span class="tagline-num">01</span>
+      <p class="tagline-text"><em>Code karo, Earn karo, Gujarat badlo</em> — Learn. Earn. Lead.</p>
+    </div>
+    <div class="tagline-card reveal">
+      <span class="tagline-num">02</span>
+      <p class="tagline-text">Choti city, <em>badi ambitions</em> — A² Code Lab makes it possible.</p>
+    </div>
+    <div class="tagline-card reveal">
+      <span class="tagline-num">03</span>
+      <p class="tagline-text">Your <em>Business. Digital.</em> Your <em>Child. Skilled.</em> Your <em>Future. Secured.</em></p>
+    </div>
+    <div class="tagline-card reveal">
+      <span class="tagline-num">04</span>
+      <p class="tagline-text">Himatnagar thi <em>duniya tak</em> — Digital Gujarat, Real Results.</p>
+    </div>
+    <div class="tagline-card reveal">
+      <span class="tagline-num">05</span>
+      <p class="tagline-text">Padhega India, <em>Kamayega Gujarat</em> — Skills that pay, not just certificates.</p>
+    </div>
+    <div class="tagline-card reveal">
+      <span class="tagline-num">06</span>
+      <p class="tagline-text">From <em>offline to online</em>, from <em>confused to confident</em> — that's the A² journey.</p>
+    </div>
+    <div class="tagline-card reveal">
+      <span class="tagline-num">07</span>
+      <p class="tagline-text">AI era maa survive nahi, <em>thrive karo</em> — with A² Code Lab.</p>
+    </div>
+    <div class="tagline-card reveal">
+      <span class="tagline-num">08</span>
+      <p class="tagline-text">Not just a coding class. <em>A career-changing decision.</em></p>
+    </div>
+    <div class="tagline-card reveal">
+      <span class="tagline-num">09</span>
+      <p class="tagline-text">Local technology, <em>global standards</em> — built for Bharat.</p>
+    </div>
+    <div class="tagline-card reveal">
+      <span class="tagline-num">10</span>
+      <p class="tagline-text">Tumharo sapno ka digital partner — <em>A² Code Lab.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ MARKETING ADS ══════════════ -->
+<section id="marketing">
+  <div class="section-tag">📣 Marketing Materials</div>
+  <h2 class="section-title">Ad Copy & <span>Business Pitch</span></h2>
+  <p class="section-sub">Ready-to-use marketing content — copy, paste, and launch.</p>
+
+  <div class="marketing-grid">
+    <!-- WhatsApp Ad -->
+    <div class="ad-card whatsapp reveal">
+      <div class="ad-platform">📱 WhatsApp Ad Copy</div>
+      <div class="ad-content">
+<span class="highlight">🚀 A² Code Lab — Himmatnagar</span><br><br>
+<span class="emoji-lg">💡</span> Tumhara <span class="highlight">business online</span> nahi hai?<br>
+<span class="emoji-lg">📚</span> Tumharo dikro/dikri <span class="highlight">career</span> thi confused che?<br>
+<span class="emoji-lg">💰</span> Ghar betha <span class="highlight">earning</span> karvanu chhe?<br><br>
+A² Code Lab ek j jagah aa badha sawalona jawab che!<br><br>
+✅ Website & App Development<br>
+✅ Coding + AI Training<br>
+✅ Career Guidance<br>
+✅ Freelancing Income Training<br><br>
+🎁 <span class="highlight">FREE Consultation available!</span><br><br>
+<span class="cta">📞 Call/WhatsApp: [Your Number]<br>
+📍 Himmatnagar, Gujarat<br>
+🌐 www.a2codelab.in</span>
+      </div>
+    </div>
+
+    <!-- Instagram Ad -->
+    <div class="ad-card instagram reveal">
+      <div class="ad-platform">📸 Instagram Ad Copy</div>
+      <div class="ad-content">
+<span class="highlight">⚡ Are you stuck?</span><br><br>
+😰 Confused after 12th?<br>
+😰 Business chal nahi raha?<br>
+😰 Skills nahi, job nahi?<br><br>
+<span class="highlight">We've been there. We fix that.</span><br><br>
+A² Code Lab — Gujarat's most practical tech + education company.<br><br>
+🔥 <span class="cta">What we offer:</span><br>
+→ Real coding skills (not just theory)<br>
+→ AI tools that help you earn<br>
+→ Digital presence for your business<br>
+→ Career clarity — guaranteed<br><br>
+From Himmatnagar, serving all of Gujarat.<br><br>
+<span class="highlight">💬 DM us "START" to get your free session!</span><br><br>
+#A2CodeLab #DigitalGujarat #CodingHimmatnagar #EarnOnline #CareerGuidance
+      </div>
+    </div>
+
+    <!-- Business Pitch -->
+    <div class="ad-card pitch reveal">
+      <div class="ad-platform">🤝 Business Pitch Script</div>
+      <div class="ad-content">
+<span class="highlight">"Namaskar! I'm from A² Code Lab."</span><br><br>
+Aapno business growing che — but aapni digital presence weak che. Customers Google pe aapne dhundhi nahi shakta. Competitors ahead ja raha hai.<br><br>
+<span class="highlight">We solve exactly this.</span><br><br>
+We build you a professional website, set up Google My Business, run targeted local ads, and handle your complete online presence — at a price that makes sense for a Himmatnagar business.<br><br>
+We've helped businesses in Mehsana, Patan, and Gandhinagar double their enquiries in 60 days.<br><br>
+<span class="cta">Can I show you a quick demo of what we'd do for YOUR business?</span><br><br>
+Free consultation. No pressure. Bas 20 minutes — your business, transformed.
+      </div>
+    </div>
+  </div>
+
+  <!-- Instagram Bio -->
+  <h3 style="font-family:'Orbitron',monospace; font-size:1.1rem; color:var(--blue); margin: 4rem 0 1.5rem; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Instagram Bio + Content Strategy</h3>
+  <div class="social-grid">
+    <div class="ig-bio-card reveal">
+      <div class="ig-header">
+        <div class="ig-avatar">A²</div>
+        <div>
+          <div class="ig-username">A² Code Lab</div>
+          <div class="ig-handle">@a2codelab</div>
+        </div>
+      </div>
+      <div class="ig-stats">
+        <div class="ig-stat"><span class="count">500+</span><span class="label">Posts</span></div>
+        <div class="ig-stat"><span class="count">10K+</span><span class="label">Followers</span></div>
+        <div class="ig-stat"><span class="count">15+</span><span class="label">Cities</span></div>
+      </div>
+      <div class="ig-bio-text">⚡ Tech • Education • Career
+💻 Coding | AI | Freelancing | Web Dev
+🎓 From Students → Earners
+🏢 Business Digitalization | Apps | SEO
+📍 Himmatnagar, Gujarat | 600km+ Reach
+🌐 www.a2codelab.in
+📞 DM "FREE" for free consultation
+🔽 Start your journey ↓</div>
+    </div>
+
+    <div class="content-calendar reveal">
+      <h3>Weekly Content Calendar</h3>
+      <div class="content-day">
+        <span class="day-badge" style="background:rgba(0,200,255,0.1);color:var(--blue);">MON</span>
+        <div class="day-info">
+          <h4>💡 Tech Tip Tuesday Teaser</h4>
+          <p>Quick AI tool trick or coding shortcut — saves time, gets saves/shares</p>
+        </div>
+      </div>
+      <div class="content-day">
+        <span class="day-badge" style="background:rgba(255,184,0,0.1);color:var(--gold);">WED</span>
+        <div class="day-info">
+          <h4>🎓 Student Success Story</h4>
+          <p>Real student earning from freelancing or getting placed — social proof content</p>
+        </div>
+      </div>
+      <div class="content-day">
+        <span class="day-badge" style="background:rgba(0,229,160,0.1);color:var(--green);">FRI</span>
+        <div class="day-info">
+          <h4>📊 Business Feature / Case Study</h4>
+          <p>Before/after for a local business we helped go digital — credibility builder</p>
+        </div>
+      </div>
+      <div class="content-day">
+        <span class="day-badge" style="background:rgba(255,77,139,0.1);color:var(--pink);">SAT</span>
+        <div class="day-info">
+          <h4>🔥 Motivational / Career Advice</h4>
+          <p>Gujarati/Hinglish motivational reel — high share rate, grows community</p>
+        </div>
+      </div>
+      <div class="content-day">
+        <span class="day-badge" style="background:rgba(0,200,255,0.1);color:var(--blue);">SUN</span>
+        <div class="day-info">
+          <h4>📣 Course / Service Promotion</h4>
+          <p>Weekend CTA post — enroll now, limited seats, free consultation offer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ COURSE PAGE ══════════════ -->
+<section id="course">
+  <div class="section-tag">🎓 Enroll Now</div>
+  <h2 class="section-title">Course <span>Selling</span> Page</h2>
+  <p class="section-sub">Our flagship programs — designed to turn beginners into earning professionals in record time.</p>
+
+  <div class="course-hero reveal">
+    <h3>🚀 Complete Coding + Freelancing + AI Mastery Program</h3>
+    <p>The only program in North Gujarat that teaches you to CODE, use AI, and EARN real money online — all in one comprehensive, practical, Gujarati-friendly course.</p>
+    <div class="course-pricing">
+      <span class="price-main">₹4,999</span>
+      <span class="price-old">₹12,000</span>
+      <span class="price-save">Save 58%</span>
+    </div>
+    <div style="display:flex; gap:0.7rem; flex-wrap:wrap; margin-bottom:1.5rem;">
+      <span class="pill pill-blue">📅 3 Months Program</span>
+      <span class="pill pill-green">🎖️ Certificate Included</span>
+      <span class="pill pill-gold">💼 Internship Opportunity</span>
+      <span class="pill pill-pink">🤝 1-to-1 Mentoring</span>
+    </div>
+    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+      <a href="#" class="btn-primary">🎓 Enroll Now — ₹4,999</a>
+      <a href="#" class="btn-outline">📋 Download Syllabus</a>
+    </div>
+  </div>
+
+  <div class="course-features">
+    <div class="course-feat reveal">
+      <span class="feat-icon">🐍</span>
+      <div>
+        <h4>Python Programming</h4>
+        <p>From zero to building real applications — beginner-friendly, project-based learning.</p>
+      </div>
+    </div>
+    <div class="course-feat reveal">
+      <span class="feat-icon">🌐</span>
+      <div>
+        <h4>Web Development</h4>
+        <p>HTML, CSS, JavaScript — build and deploy real websites that clients will pay for.</p>
+      </div>
+    </div>
+    <div class="course-feat reveal">
+      <span class="feat-icon">🤖</span>
+      <div>
+        <h4>AI Tools Mastery</h4>
+        <p>ChatGPT, automation, prompt engineering — 10x your productivity with AI.</p>
+      </div>
+    </div>
+    <div class="course-feat reveal">
+      <span class="feat-icon">💰</span>
+      <div>
+        <h4>Freelancing Income</h4>
+        <p>Fiverr + Upwork profile, proposals, pricing — earn your first ₹10,000 online.</p>
+      </div>
+    </div>
+    <div class="course-feat reveal">
+      <span class="feat-icon">📊</span>
+      <div>
+        <h4>Data Science Basics</h4>
+        <p>Pandas, Matplotlib, real datasets — foundational data skills for high-paying jobs.</p>
+      </div>
+    </div>
+    <div class="course-feat reveal">
+      <span class="feat-icon">📄</span>
+      <div>
+        <h4>Resume & Portfolio</h4>
+        <p>ATS resume + GitHub portfolio + LinkedIn optimization — stand out from 1000s.</p>
+      </div>
+    </div>
+    <div class="course-feat reveal">
+      <span class="feat-icon">🏢</span>
+      <div>
+        <h4>Live Project Work</h4>
+        <p>Work on real client projects within A² Code Lab — portfolio + internship certificate.</p>
+      </div>
+    </div>
+    <div class="course-feat reveal">
+      <span class="feat-icon">🎓</span>
+      <div>
+        <h4>Industry Certificate</h4>
+        <p>Get a recognized certificate from A² Code Lab — verified, shareable, valuable.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonial section placeholder -->
+  <div style="margin-top:3rem; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2.5rem; text-align:center;" class="reveal">
+    <h3 style="font-family:'Orbitron',monospace; font-size:1.2rem; color:var(--gold); font-weight:900; margin-bottom:1rem;">🌟 What Our Students Say</h3>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:1.5rem; margin-top:1.5rem; text-align:left;">
+      <div style="background:var(--bg3); border-radius:12px; padding:1.5rem; border:1px solid var(--border);">
+        <p style="color:var(--muted); font-size:0.88rem; line-height:1.7; margin-bottom:1rem;">"A² Code Lab mane first coding job mala vaati. 6 mahina maa maro salary ₹35,000 per month thi vadhyo. Real projects praktikal approach best che!"</p>
+        <div style="display:flex; align-items:center; gap:0.7rem;">
+          <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--blue),var(--green)); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem;">R</div>
+          <div><div style="font-weight:700; font-size:0.85rem;">Rahul P.</div><div style="color:var(--muted); font-size:0.75rem;">B.Tech CSE, Himmatnagar</div></div>
+        </div>
+      </div>
+      <div style="background:var(--bg3); border-radius:12px; padding:1.5rem; border:1px solid var(--border);">
+        <p style="color:var(--muted); font-size:0.88rem; line-height:1.7; margin-bottom:1rem;">"Mara business no website banyo ne Google pe ranking aavyo. Pehla mahina maa 3 nava customers mala. A² team khub helpful che, Gujarati maa samjave!"</p>
+        <div style="display:flex; align-items:center; gap:0.7rem;">
+          <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--gold),var(--pink)); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem;">D</div>
+          <div><div style="font-weight:700; font-size:0.85rem;">Dhruv S.</div><div style="color:var(--muted); font-size:0.75rem;">Shop Owner, Mehsana</div></div>
+        </div>
+      </div>
+      <div style="background:var(--bg3); border-radius:12px; padding:1.5rem; border:1px solid var(--border);">
+        <p style="color:var(--muted); font-size:0.88rem; line-height:1.7; margin-bottom:1rem;">"Ghar betha Fiverr pe ₹25,000 kamaya pehla 2 mahina maa. Housewife hova ne pan digital career shaky che — A² Code Lab proved it for me!"</p>
+        <div style="display:flex; align-items:center; gap:0.7rem;">
+          <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--pink),var(--blue)); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem;">P</div>
+          <div><div style="font-weight:700; font-size:0.85rem;">Priya M.</div><div style="color:var(--muted); font-size:0.75rem;">Housewife, Patan</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="font-family:'Orbitron',monospace; font-weight:900; font-size:1.4rem; color:var(--blue);">A<span style="color:var(--gold);">²</span> CODE LAB</div>
+      <p>Gujarat's most practical tech, education, and career guidance company. Serving students and businesses from Himmatnagar across 600+ km of North Gujarat and beyond.</p>
+      <div style="display:flex; gap:0.8rem; margin-top:1.2rem;">
+        <a href="#" style="width:36px; height:36px; border-radius:8px; background:var(--bg3); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:1rem; text-decoration:none;">📸</a>
+        <a href="#" style="width:36px; height:36px; border-radius:8px; background:var(--bg3); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:1rem; text-decoration:none;">📱</a>
+        <a href="#" style="width:36px; height:36px; border-radius:8px; background:var(--bg3); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:1rem; text-decoration:none;">▶️</a>
+        <a href="#" style="width:36px; height:36px; border-radius:8px; background:var(--bg3); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:1rem; text-decoration:none;">💼</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Tech Services</h4>
+      <ul>
+        <li><a href="#">Website Development</a></li>
+        <li><a href="#">Mobile Apps</a></li>
+        <li><a href="#">Custom Software</a></li>
+        <li><a href="#">AI Solutions</a></li>
+        <li><a href="#">SEO & Digital Marketing</a></li>
+        <li><a href="#">Data Analysis</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Education</h4>
+      <ul>
+        <li><a href="#">Coding Classes</a></li>
+        <li><a href="#">AI Tools Training</a></li>
+        <li><a href="#">Data Science</a></li>
+        <li><a href="#">Freelancing Program</a></li>
+        <li><a href="#">Career Guidance</a></li>
+        <li><a href="#">Internship Program</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">📍 Himmatnagar, Gujarat</a></li>
+        <li><a href="#">📞 +91 XXXXX XXXXX</a></li>
+        <li><a href="#">📧 hello@a2codelab.in</a></li>
+        <li><a href="#">🌐 www.a2codelab.in</a></li>
+        <li><a href="#">⏰ Mon–Sat: 9am – 7pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 <strong>A² Code Lab</strong> — Himmatnagar, Gujarat. All rights reserved.</span>
+    <span>Built with 💙 for Gujarat's Digital Future</span>
+  </div>
+</footer>
+
+<script>
+  // Tab switching
+  function showTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
